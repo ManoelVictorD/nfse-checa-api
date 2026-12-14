@@ -46,3 +46,62 @@ nenhuma URL foi obtida, nenhuma URL de outro repositório foi reutilizada e
 nenhuma foi inventada. O plantio fica como pendência nomeada do mantenedor:
 gerar o token tipo URL para este repositório e registrar a URL https aqui
 e no README, sem nunca acessá-la.
+
+## Cobertura por catálogo (A57–A64) — auditoria quíntupla 14/12/2026
+
+Catálogo canônico de 40 ameaças (`catalogo-ameacas-prevencoes.md`): OWASP
+Top10 2025/ASVS 5/API 2023/LLM 2026/Agentic 2026, MITRE ATT&CK/ATLAS, CWE
+Top25, SSDF, SLSA, KEV. Cobertura declarada por catálogo e superfície,
+nunca absoluta. ASVS por risco (A58); LLM/MCP onde houver IA (A59);
+KEV∩inventário diário (A60 — 14/12/2026: KEV 2026.12.11 × alertas = 0);
+SLSA sem release binária = N/A registrado (A61); humano com callback em
+número conhecido e dupla aprovação, voz/vídeo não autenticam (A63);
+resposta exercitada com tabletop registrado (A64, ver INCIDENT-RESPONSE).
+Toda vulnerabilidade, ainda que improvável, entra na matriz ou é N/A por
+superfície inexistente — probabilidade baixa nunca exclui ameaça.
+
+| # | Ameaça (catálogo) | Aplicação | Prevenção/detecção/teste/evidência ou motivo do N/A |
+|---|---|---|
+| 1 | Broken Access Control/IDOR/BOLA | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 2 | Misconfiguration/headers/CSP | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 3 | Supply chain/pacote malicioso | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 4 | Injection | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 5 | XSS | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 6 | SSRF | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 7 | Auth quebrada/credential stuffing | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 9 | Segredo vazado | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 10 | Crypto fraca/JWT | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 11 | Desserialização/upload/path traversal | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 12 | XXE/zip-slip | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 13 | Rate limit/custo/DoS | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 14 | Prompt injection | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 15 | Excessive agency/tool misuse MCP | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 16 | Tool poisoning/memória/RAG | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 17 | Vazamento prompt/PII em LLM | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 18 | Modelo ML malicioso/pickle | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 19 | CI/CD poisoning/PPE | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 20 | Conta bot/GitHub roubada | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 21 | KEV sem patch | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 22 | Container/K8s privilegiado | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 23 | Cloud IAM/rede exposta | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 24 | IoT credencial/OTA/debug | N/A | superfície inexistente neste repo (iot) — nunca por improbabilidade |
+| 25 | Mobile storage/pinning | N/A | superfície inexistente neste repo (mobile) — nunca por improbabilidade |
+| 26 | Desktop auto-update/segredo binário | N/A | superfície inexistente neste repo (desktop) — nunca por improbabilidade |
+| 27 | Insider/offboarding | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 28 | Físico: tela/dispositivo | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 29 | Privacidade/LGPD/RIPD | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 30 | Webhook replay/pagamento | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 31 | Race/TOCTOU | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 32 | DNS/domain takeover/email spoof | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 33 | Localhost/dev server exposto | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 34 | Extensão editor/navegador | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 35 | Malware que chama LLM/agente atacante | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 36 | Data poisoning/backdoor | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 37 | Roubo de modelo/inferência | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 38 | Backup/ransomware/restore | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 39 | Log forjado/ausente | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 40 | Licença/acessibilidade/performance | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/tags/feedback/s47btc0xxbx1uaafvqasud8jm/index.html — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.

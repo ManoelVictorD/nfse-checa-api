@@ -142,3 +142,9 @@ Actions fixadas por SHA com `actions.lock` (transitivas incluídas).
 
 MIT — ver [LICENSE](LICENSE). Projeto independente, sem vínculo com a
 Receita Federal, o Comitê Gestor da NFS-e ou a Sefin Nacional.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/tags/feedback/s47btc0xxbx1uaafvqasud8jm/index.html — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.

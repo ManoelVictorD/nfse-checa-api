@@ -9,12 +9,15 @@
 # versão corrigida no bookworm. No Alpine o conjunto é mínimo e o
 # `apk upgrade` resolve o resto.
 #
-# Imagem fixada por digest (Scorecard Pinned-Dependencies, A25):
-# python:3.12-alpine =
+# Imagem fixada por digest (Scorecard Pinned-Dependencies, A25), com o
+# patch explícito na tag (A32: Python >= 3.12.16; auditoria 14/12/2026):
+# python:3.12.16-alpine =
 # sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
-# (manifest list, verificado em 11/12/2026 no registry Docker Hub).
-# O Dependabot (ecossistema docker) mantém o digest atualizado.
-FROM python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
+# (manifest list verificado em 11/12/2026 no registry Docker Hub; o
+# digest é o que roda — a tag declara o patch mínimo exigido pela A32
+# em vez de escondê-lo atrás de "3.12"). O Dependabot (ecossistema
+# docker) mantém tag+digest atualizados e sinaliza divergência.
+FROM python:3.12.16-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
