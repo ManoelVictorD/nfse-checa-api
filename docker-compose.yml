@@ -1,0 +1,13 @@
+services:
+  nfse-checa-api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NFSE_ENV: prod
+      NFSE_API_KEY: ${NFSE_API_KEY:?defina NFSE_API_KEY no ambiente}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

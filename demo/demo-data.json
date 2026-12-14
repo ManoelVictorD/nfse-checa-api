@@ -1,0 +1,36 @@
+{
+  "dados_de_exemplo": true,
+  "aviso": "XMLs fictícios e ilustrativos — não são notas reais.",
+  "exemplos": [
+    {
+      "nome": "conforme-1.02.xml",
+      "descricao": "DPS 1.02 completa: CST, cClassTrib, cIndOp e gIBSCBS.",
+      "dados_de_exemplo": true,
+      "xml": "<DPS versao=\"1.02\" xmlns=\"http://www.sped.fazenda.gov.br/nfse\">\n  <infDPS Id=\"DPS3106200ABC112222333000181000000000123\">\n    <tpAmb>2</tpAmb>\n    <dhEmi>2026-12-10T10:00:00-03:00</dhEmi>\n    <serie>ABC1</serie>\n    <nDPS>123</nDPS>\n    <dCompet>2026-12-10</dCompet>\n    <cLocEmi>3106200</cLocEmi>\n    <prest>\n      <CNPJ>11222333000181</CNPJ>\n      <regTrib><opSimpNac>1</opSimpNac></regTrib>\n    </prest>\n    <toma><CPF>52998224725</CPF></toma>\n    <serv>\n      <cTribNac>010701</cTribNac>\n      <xDescServ>Servico de exemplo (ficticio)</xDescServ>\n    </serv>\n    <valores><vServ>1000.00</vServ></valores>\n    <IBSCBS>\n      <CST>000</CST>\n      <cClassTrib>000001</cClassTrib>\n      <cIndOp>100301</cIndOp>\n      <verCalcIBSCBS>1.0</verCalcIBSCBS>\n      <gIBSCBS>\n        <vBC>1000.00</vBC>\n        <vIBS>1.00</vIBS>\n        <vCBS>9.00</vCBS>\n      </gIBSCBS>\n    </IBSCBS>\n  </infDPS>\n</DPS>\n"
+    },
+    {
+      "nome": "sem-ibs-cbs-1.01.xml",
+      "descricao": "DPS 1.01 sem IBS/CBS: a desconformidade típica de dezembro/2026.",
+      "dados_de_exemplo": true,
+      "xml": "<DPS versao=\"1.01\" xmlns=\"http://www.sped.fazenda.gov.br/nfse\">\n  <infDPS Id=\"DPS310620011222333000181000000000124\">\n    <tpAmb>2</tpAmb>\n    <dhEmi>2026-12-10T10:00:00-03:00</dhEmi>\n    <serie>1</serie>\n    <nDPS>124</nDPS>\n    <dCompet>2026-12-10</dCompet>\n    <cLocEmi>3106200</cLocEmi>\n    <prest>\n      <CNPJ>11222333000181</CNPJ>\n      <regTrib><opSimpNac>1</opSimpNac></regTrib>\n    </prest>\n    <toma><CPF>52998224725</CPF></toma>\n    <serv>\n      <cTribNac>010701</cTribNac>\n      <xDescServ>Servico de exemplo (ficticio)</xDescServ>\n    </serv>\n    <valores><vServ>1000.00</vServ></valores>\n  </infDPS>\n</DPS>\n"
+    },
+    {
+      "nome": "simples-sem-campos.xml",
+      "descricao": "Optante do Simples sem regApIBSCBSSN/cAtvSN (release 4).",
+      "dados_de_exemplo": true,
+      "xml": "<DPS versao=\"1.02\" xmlns=\"http://www.sped.fazenda.gov.br/nfse\">\n  <infDPS Id=\"DPS3106200ABC311222333000181000000000125\">\n    <tpAmb>2</tpAmb>\n    <dhEmi>2026-12-10T10:00:00-03:00</dhEmi>\n    <serie>ABC3</serie>\n    <nDPS>125</nDPS>\n    <dCompet>2026-12-10</dCompet>\n    <cLocEmi>3106200</cLocEmi>\n    <prest>\n      <CNPJ>11222333000181</CNPJ>\n      <regTrib><opSimpNac>3</opSimpNac></regTrib>\n    </prest>\n    <toma><CPF>52998224725</CPF></toma>\n    <serv>\n      <cTribNac>010701</cTribNac>\n      <xDescServ>Servico de exemplo (ficticio)</xDescServ>\n    </serv>\n    <valores><vServ>1000.00</vServ></valores>\n    <IBSCBS>\n      <CST>000</CST>\n      <cClassTrib>000001</cClassTrib>\n      <cIndOp>100301</cIndOp>\n      <verCalcIBSCBS>1.0</verCalcIBSCBS>\n      <gIBSCBS><vBC>1000.00</vBC><vIBS>1.00</vIBS><vCBS>9.00</vCBS></gIBSCBS>\n    </IBSCBS>\n  </infDPS>\n</DPS>\n"
+    },
+    {
+      "nome": "isento-com-grupo.xml",
+      "descricao": "CST 400 (isenção) trazendo gIBSCBS: recusa na NT 009.",
+      "dados_de_exemplo": true,
+      "xml": "<DPS versao=\"1.02\" xmlns=\"http://www.sped.fazenda.gov.br/nfse\">\n  <infDPS Id=\"DPS3106200ABC111222333000181000000000126\">\n    <tpAmb>2</tpAmb>\n    <dhEmi>2026-12-10T10:00:00-03:00</dhEmi>\n    <serie>ABC1</serie>\n    <nDPS>126</nDPS>\n    <dCompet>2026-12-10</dCompet>\n    <cLocEmi>3106200</cLocEmi>\n    <prest>\n      <CNPJ>11222333000181</CNPJ>\n      <regTrib><opSimpNac>1</opSimpNac></regTrib>\n    </prest>\n    <toma><CPF>52998224725</CPF></toma>\n    <serv>\n      <cTribNac>010701</cTribNac>\n      <xDescServ>Servico de exemplo (ficticio)</xDescServ>\n    </serv>\n    <valores><vServ>1000.00</vServ></valores>\n    <IBSCBS>\n      <CST>400</CST>\n      <cClassTrib>400001</cClassTrib>\n      <gIBSCBS><vBC>1000.00</vBC><vIBS>0.00</vIBS><vCBS>0.00</vCBS></gIBSCBS>\n    </IBSCBS>\n  </infDPS>\n</DPS>\n"
+    },
+    {
+      "nome": "ataque-xxe.xml",
+      "descricao": "Tentativa de XXE (exemplo de ataque): recusada na leitura segura.",
+      "dados_de_exemplo": true,
+      "xml": "<?xml version=\"1.0\"?>\n<!DOCTYPE DPS [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>\n<DPS><infDPS Id=\"x\"><prest><CNPJ>&xxe;</CNPJ></prest></infDPS></DPS>\n"
+    }
+  ]
+}

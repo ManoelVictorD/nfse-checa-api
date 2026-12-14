@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="nfse-checa-api: confira NFS-e/DPS nos leiautes 1.01 e 1.02 (NT 009) e veja o que falta de IBS/CBS, com fonte e data.">
+<title>nfse-checa-api — confira a NFS-e no leiaute novo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="selo" aria-hidden="true">✓</span>
+    <div>
+      <h1>nfse-checa-api</h1>
+      <p>A NFS-e mudou de leiaute (NT 009, 1.02) — confira a nota antes de janeiro</p>
+    </div>
+  </div>
+  <div class="contadores" aria-label="Resumo da conferência">
+    <div><strong id="contador-exemplos">–</strong><span>exemplos fictícios</span></div>
+    <div><strong id="contador-regras">20</strong><span>regras com fonte</span></div>
+    <div><strong id="contador-checagens">0</strong><span>checagens aqui</span></div>
+  </div>
+</header>
+
+<div class="faixa" role="note">
+  <strong>Exemplos fictícios.</strong> Cole o XML de uma NFS-e/DPS ou use um
+  exemplo: a conferência roda <strong>só no seu navegador</strong> — nenhum
+  XML sai desta página. Nota sem IBS/CBS já é desconformidade; a adequação
+  ao leiaute 1.02 vence em <strong>01/01/2027</strong>.
+</div>
+
+<main>
+  <section class="painel" aria-labelledby="titulo-checador">
+    <div class="painel-cabecalho">
+      <h2 id="titulo-checador">Checador de NFS-e</h2>
+      <span class="mono">POST /v1/checar</span>
+    </div>
+
+    <div class="atalhos">
+      <span>Testar com exemplo fictício:</span>
+      <button type="button" data-exemplo="0">Conforme 1.02</button>
+      <button type="button" data-exemplo="1">Sem IBS/CBS (1.01)</button>
+      <button type="button" data-exemplo="2">Simples sem campos</button>
+      <button type="button" data-exemplo="3">Isento com grupo</button>
+      <button type="button" data-exemplo="4">Ataque XXE</button>
+    </div>
+
+    <label class="rotulo" for="xml">XML da NFS-e/DPS</label>
+    <textarea id="xml" rows="12" spellcheck="false"
+      placeholder="Cole aqui o XML da nota (nada sai do navegador)"></textarea>
+
+    <div class="linha-acao">
+      <div>
+        <label class="rotulo" for="data-ref">Data de referência</label>
+        <input id="data-ref" type="date" value="2026-12-14">
+      </div>
+      <button id="botao-checar" type="button">Checar nota</button>
+    </div>
+
+    <p id="mensagem" class="mensagem" role="status"></p>
+    <div id="resultados" class="resultados"></div>
+
+    <h3>Resposta (JSON, como a API devolve)</h3>
+    <pre id="json" class="json" tabindex="0">{}</pre>
+  </section>
+
+  <section class="explicacao">
+    <article>
+      <h2>O que mudou</h2>
+      <p>Desde 07–08/12/2026 a NFS-e nacional segue a <strong>NT 009
+      (leiaute 1.02)</strong>: CST, cClassTrib, cIndOp e o grupo de
+      IBS/CBS; campos novos do Simples em 24/12/2026; chave incluindo a
+      série (alfanumérica). O leiaute 1.01 segue em transição, mas a
+      adequação vence em 01/01/2027.</p>
+    </article>
+    <article>
+      <h2>Endpoints</h2>
+      <ul class="mono lista-endpoints">
+        <li>POST /v1/checar (lote de até 100)</li>
+        <li>POST /v1/checar/xml (XML cru)</li>
+        <li>GET /v1/regras · GET /v1/exemplos</li>
+        <li>GET /openapi.json · GET /health</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Limite honesto</h2>
+      <p>É conferência de presença e coerência dos campos — não substitui
+      a validação oficial de schema (XSD) nem as regras da Sefin
+      Nacional/ADN. Leitura de XML segura: DTD e entidades (XXE) são
+      recusados antes de qualquer parsing.</p>
+      <p class="nota">Projeto de código aberto (MIT):
+      <a href="https://github.com/ManoelVictorD/nfse-checa-api">github.com/ManoelVictorD/nfse-checa-api</a></p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>nfse-checa-api · código aberto · demonstração 100% no navegador · regras de 14/12/2026</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
