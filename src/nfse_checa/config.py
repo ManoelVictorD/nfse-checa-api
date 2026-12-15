@@ -44,9 +44,7 @@ class Config:
             # intencionais (dado público, 15/12). NFSE_DOCS explícito
             # sempre prevalece sobre o padrão.
             docs=(
-                os.environ.get(
-                    "NFSE_DOCS", "true" if ambiente != "prod" else "false"
-                )
+                os.environ.get("NFSE_DOCS", "true" if ambiente != "prod" else "false")
                 .strip()
                 .lower()
                 == "true"
