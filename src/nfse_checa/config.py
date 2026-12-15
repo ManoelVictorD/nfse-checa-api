@@ -40,5 +40,15 @@ class Config:
             rate_limit_por_minuto=_inteiro("NFSE_RATE_LIMIT_PER_MINUTE", 60, 1, 10_000),
             max_body_bytes=_inteiro("NFSE_MAX_BODY_BYTES", 2_097_152, 1_024, 33_554_432),
             max_notas_lote=_inteiro("NFSE_MAX_NOTAS_LOTE", 100, 1, 1_000),
-            docs=os.environ.get("NFSE_DOCS", "true" if ambiente != "prod" else "false").strip().lower() == "true", # docs desligadas em prod por padrão; GETs sem chave são intencionais (dado público, 15/12)
+            # Docs desligadas em prod por padrão; GETs sem chave são
+            # intencionais (dado público, 15/12). NFSE_DOCS explícito
+            # sempre prevalece sobre o padrão.
+            docs=(
+                os.environ.get(
+                    "NFSE_DOCS", "true" if ambiente != "prod" else "false"
+                )
+                .strip()
+                .lower()
+                == "true"
+            ),
         )
