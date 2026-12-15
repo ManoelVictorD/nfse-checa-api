@@ -75,6 +75,11 @@ class RateLimit:
     def permitir(self, chave: str) -> bool:
         agora = time.monotonic()
         with self._lock:
+            if len(self._janelas) > 10_000:
+                for k in [k for k, j in self._janelas.items() if not j or agora - j[-1] > 60]:
+                    del self._janelas[k]
+                while len(self._janelas) > 10_000 and chave not in self._janelas:
+                    self._janelas.pop(next(iter(self._janelas)))
             janela = self._janelas[chave]
             while janela and agora - janela[0] > 60:
                 janela.popleft()
@@ -118,7 +123,7 @@ def create_app(config: Config | None = None) -> FastAPI:
         return resposta
 
     def exigir_chave(x_api_key: str | None) -> None:
-        if cfg.api_key and not hmac.compare_digest(x_api_key or "", cfg.api_key):
+        if cfg.api_key and not hmac.compare_digest((x_api_key or "").encode(), cfg.api_key.encode()):
             raise HTTPException(status_code=401, detail="chave de API inválida ou ausente")
 
     @app.exception_handler(Exception)

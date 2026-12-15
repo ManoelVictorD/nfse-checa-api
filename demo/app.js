@@ -30,6 +30,7 @@ function temCampo(doc, nome) { return campo(doc, nome) !== null ||
   }); }
 
 function checar(xml, referencia) {
+  if (typeof xml !== "string" || xml.length > 262144) { return { veredito: "invalida", leiaute: null, achados: [{ regra: "XML", severidade: "erro", campo: "xml_grande_demais", mensagem: "XML acima de 256 KiB recusado (mesmo teto da API).", corrigir: "Enviar uma nota por vez.", fonte: FONTE }] }; }
   var achados = [];
   function achado(regra, severidade, campoNome, mensagem, corrigir) {
     achados.push({ regra: regra, severidade: severidade, campo: campoNome,

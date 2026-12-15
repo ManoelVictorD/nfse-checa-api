@@ -39,13 +39,9 @@ SSRF, sem SQLi e sem prompt injection nesta versão.
 Revogar `NFSE_API_KEY`, publicar correção com changelog e avisar pelo
 SECURITY.md (PVR/e-mail).
 
-## Canary token (A49) — ressalva registrada
-A geração do canary (tipo URL, canarytokens.org) foi tentada em
-14/12/2026 e travou no ambiente de construção (sem resposta do serviço);
-nenhuma URL foi obtida, nenhuma URL de outro repositório foi reutilizada e
-nenhuma foi inventada. O plantio fica como pendência nomeada do mantenedor:
-gerar o token tipo URL para este repositório e registrar a URL https aqui
-e no README, sem nunca acessá-la.
+## Canary token (A49)
+Plantado neste repositório (URL única abaixo e no README); ressalva
+obsoleta removida em 15/12/2026. Nunca acessar para testar.
 
 ## Cobertura por catálogo (A57–A64) — auditoria quíntupla 14/12/2026
 
@@ -75,11 +71,11 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 11 | Desserialização/upload/path traversal | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 12 | XXE/zip-slip | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 13 | Rate limit/custo/DoS | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 14 | Prompt injection | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 15 | Excessive agency/tool misuse MCP | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 16 | Tool poisoning/memória/RAG | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 17 | Vazamento prompt/PII em LLM | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 18 | Modelo ML malicioso/pickle | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 14 | Prompt injection | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 15 | Excessive agency/tool misuse MCP | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 16 | Tool poisoning/memória/RAG | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 17 | Vazamento prompt/PII em LLM | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 18 | Modelo ML malicioso/pickle | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
 | 19 | CI/CD poisoning/PPE | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 20 | Conta bot/GitHub roubada | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 21 | KEV sem patch | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
@@ -96,12 +92,14 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 32 | DNS/domain takeover/email spoof | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 33 | Localhost/dev server exposto | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 34 | Extensão editor/navegador | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 35 | Malware que chama LLM/agente atacante | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 36 | Data poisoning/backdoor | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
-| 37 | Roubo de modelo/inferência | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 35 | Malware que chama LLM/agente atacante | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 36 | Data poisoning/backdoor | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
+| 37 | Roubo de modelo/inferência | N/A | superfície inexistente neste repo (sem IA/MCP/modelo) — nunca por improbabilidade |
 | 38 | Backup/ransomware/restore | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 39 | Log forjado/ausente | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 
 
 Canário de detecção (baseline A49): https://canarytokens.com/tags/feedback/s47btc0xxbx1uaafvqasud8jm/index.html — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
+
+Nota 15/12/2026: requirements pinados por versão; hashes (`--require-hashes`) seguem GAP nomeado com dono Pôti e prazo 2026-12-21 (gerar lock com hashes e testar instalação limpa) — não declarado conforme neste item.
