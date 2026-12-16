@@ -49,3 +49,14 @@ ignore = ["S110", "S603", "S607"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Elevação onda 3 (16/12/2026): cobertura medida 88,6% com branch e travada
+# em ratchet (fail_under); mutação dirigida em scripts/mutation_check.py no CI.
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 88
+show_missing = true
+

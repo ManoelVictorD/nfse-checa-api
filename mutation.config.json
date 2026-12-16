@@ -1,0 +1,50 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "cnpj-tamanho",
+      "arquivo": "src/nfse_checa/core/checa.py",
+      "de": "if len(digitos) != 14 or len(set(digitos)) == 1:",
+      "para": "if len(digitos) != 13 or len(set(digitos)) == 1:",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_checa.py::test_cnpj_cpf_digitos"
+      ]
+    },
+    {
+      "nome": "municipio-tamanho",
+      "arquivo": "src/nfse_checa/core/checa.py",
+      "de": "if campos[\"municipio_codigo\"] and len(municipio) != 7:",
+      "para": "if campos[\"municipio_codigo\"] and len(municipio) != 6:",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_elevacao_onda3.py::test_snapshot_vereditos_exemplos"
+      ]
+    },
+    {
+      "nome": "veredito-erro",
+      "arquivo": "src/nfse_checa/core/checa.py",
+      "de": "if any(a[\"severidade\"] == \"erro\" for a in achados):",
+      "para": "if any(a[\"severidade\"] == \"alerta\" for a in achados):",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_elevacao_onda3.py::test_snapshot_vereditos_exemplos"
+      ]
+    }
+  ]
+}

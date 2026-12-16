@@ -1,0 +1,7 @@
+{
+  "conforme-1.02.xml": "conforme",
+  "sem-ibs-cbs-1.01.xml": "conforme_com_alertas",
+  "simples-sem-campos.xml": "conforme_com_alertas",
+  "isento-com-grupo.xml": "desconforme",
+  "ataque-xxe.xml": "invalida"
+}

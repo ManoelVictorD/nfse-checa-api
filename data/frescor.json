@@ -1,0 +1,6 @@
+{
+  "atualizado_em": "2026-12-16",
+  "validade_dias": 90,
+  "fonte": "NT 009 / leiautes NFS-e 1.01 e 1.02 (regras em src/nfse_checa/core/regras.py, DATA_REGRAS 2026-12-14)",
+  "natureza": "regras de conferência com fonte e data; exemplos fictícios declarados"
+}

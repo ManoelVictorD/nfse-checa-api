@@ -45,7 +45,11 @@ jobs:
       - run: pip install --no-deps -e .
       - run: ruff check .
       - run: ruff format --check .
-      - run: python -m pytest -q
+      - run: python -m pytest -q --cov=src --cov-report=term-missing
+      - name: Mutação dirigida + frescor (onda 3)
+        run: |
+          python scripts/mutation_check.py
+          python scripts/frescor_check.py
       # Auditoria do ambiente instalado (cobre as transitivas também).
       - run: pip-audit
       - name: CLI demo (smoke test)
@@ -284,3 +288,4 @@ jobs:
         with:
           name: sbom
           path: sbom.json
+
