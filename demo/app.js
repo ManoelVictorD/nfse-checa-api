@@ -166,4 +166,4 @@ fetch("demo-data.json")
   .catch(function () {
     el("mensagem").textContent = "Não foi possível carregar os exemplos fictícios.";
   });
-document.querySelector("[data-estado=\"carregando\"]")?.remove();
+document.querySelector?.("[data-estado=\"carregando\"]")?.remove();
