@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET  # noqa: S405 - só tipos
 from collections import Counter
+from collections.abc import Sequence
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
@@ -548,7 +549,7 @@ def checar_xml(xml: bytes | str, nome: str = "nota.xml", referencia: date | None
     }
 
 
-def checar_lote(notas: list[tuple[str, bytes | str]], referencia: date | None = None) -> dict:
+def checar_lote(notas: Sequence[tuple[str, bytes | str]], referencia: date | None = None) -> dict:
     """Confere o lote inteiro e resume: vereditos, leiautes e faltas."""
     referencia = referencia or date.today()
     resultados = [checar_xml(xml, nome=nome, referencia=referencia) for nome, xml in notas]

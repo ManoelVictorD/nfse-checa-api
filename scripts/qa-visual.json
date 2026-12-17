@@ -1,0 +1,40 @@
+{
+  "dir": "demo",
+  "base": "/",
+  "toolsDir": "tools-qa",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/app.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "preencherSeletor": "#xml",
+          "valor": ""
+        },
+        {
+          "clicarTexto": "Checar nota"
+        },
+        {
+          "esperaTexto": "Cole um XML"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "preencherSeletor": "#xml",
+          "valor": "<nota><quebrada>"
+        },
+        {
+          "clicarTexto": "Checar nota"
+        },
+        {
+          "esperaTexto": "ilegível|Veredito"
+        }
+      ]
+    }
+  }
+}
