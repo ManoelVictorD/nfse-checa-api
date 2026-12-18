@@ -1,5 +1,14 @@
 # Changelog
 
+## Não lançado
+
+- Segurança (ESP-11, 18/12/2026): fail-open por apelido de ambiente
+  corrigido — `NFSE_ENV` agora é allowlist com apelidos canonizados
+  (`production`/`producao`/`prd`/`live` são produção e exigem
+  `NFSE_API_KEY`; ambiente desconhecido não sobe; /docs e OpenAPI só
+  em dev explícito, desligados fora dele mesmo com `NFSE_DOCS=true`).
+  Regressão em `tests/test_ambiente_fail_closed.py` (31 casos).
+
 ## 1.0.0 — 2026-12-14
 
 - Primeira versão pública: conferência de NFS-e/DPS em lote (até 100

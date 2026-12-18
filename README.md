@@ -92,8 +92,12 @@ PYTHONPATH=src python -m nfse_checa servidor          # API em 127.0.0.1:8000
 NFSE_API_KEY=uma-chave-forte docker compose up --build
 ```
 
-Configuração por ambiente (ver `.env.example`): `NFSE_API_KEY`
-(obrigatória em `NFSE_ENV=prod` — fail-closed; quando definida, os POSTs
+Configuração por ambiente (ver `.env.example`): `NFSE_ENV` (allowlist
+fail-closed: `dev`/`development`/`local`, `test`/`teste`,
+`staging`/`homologacao`/`hml`/`qa` e produção como
+`prod`/`production`/`producao`/`prd`/`live`; valor desconhecido não
+sobe e /docs só nasce ligado em dev), `NFSE_API_KEY`
+(obrigatória em qualquer apelido de produção — fail-closed; quando definida, os POSTs
 exigem o header `X-API-Key`), `NFSE_RATE_LIMIT_PER_MINUTE`,
 `NFSE_MAX_BODY_BYTES`, `NFSE_MAX_NOTAS_LOTE`, `NFSE_DOCS`.
 
