@@ -2,15 +2,30 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="nfse-checa-api: confira NFS-e/DPS nos leiautes 1.01 e 1.02 (NT 009) e veja o que falta de IBS/CBS, com fonte e data.">
 <title>nfse-checa-api — confira a NFS-e no leiaute novo</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,canvas,svg{max-width:100%}
+@media (max-width:640px){table{display:block;overflow-x:auto}}
+</style>
+<meta property="og:title" content="nfse-checa-api ✓">
+<meta property="og:description" content="nfse-checa-api ✓">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="marca">
     <span class="selo" aria-hidden="true">✓</span>
@@ -33,7 +48,7 @@
   ao leiaute 1.02 vence em <strong>01/01/2027</strong>.
 </div>
 
-<main>
+<main id="conteudo">
     <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando o checador de NFS-e…"><div class="cartao"><div class="anel" aria-hidden="true"></div><p>Carregando o checador de NFS-e…</p><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div></div></div>
   <section class="painel" aria-labelledby="titulo-checador">
     <div class="painel-cabecalho">
@@ -103,5 +118,6 @@
   <p>nfse-checa-api · código aberto · demonstração 100% no navegador · regras de 14/12/2026</p>
 </footer>
 <script src="app.js"></script>
+<div class="sr-only" aria-live="polite" id="avisos"></div>
 </body>
 </html>
