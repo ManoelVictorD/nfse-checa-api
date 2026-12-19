@@ -19,8 +19,8 @@ from threading import Lock
 from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 
 from . import __version__
 from .config import Config
@@ -127,7 +127,6 @@ def create_app(config: Config | None = None) -> FastAPI:
         resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
         return resposta
 
-
     @app.middleware("http")
     async def observabilidade(request: Request, call_next):  # noqa: ANN001
         """Request-id + log JSON sem PII + métricas RED (ESP-05/20)."""
@@ -141,10 +140,18 @@ def create_app(config: Config | None = None) -> FastAPI:
         if resposta.status_code >= 400:
             metricas["erros"] += 1
         resposta.headers["X-Request-ID"] = request_id
-        logging.getLogger(__name__ + ".observabilidade").info(json.dumps({
-            "request_id": request_id, "metodo": request.method,
-            "rota": request.url.path, "status": resposta.status_code,
-            "duracao_ms": round(duracao, 2)}, ensure_ascii=False))
+        logging.getLogger(__name__ + ".observabilidade").info(
+            json.dumps(
+                {
+                    "request_id": request_id,
+                    "metodo": request.method,
+                    "rota": request.url.path,
+                    "status": resposta.status_code,
+                    "duracao_ms": round(duracao, 2),
+                },
+                ensure_ascii=False,
+            )
+        )
         return resposta
 
     def exigir_chave(x_api_key: str | None) -> None:
@@ -177,7 +184,6 @@ def create_app(config: Config | None = None) -> FastAPI:
             raise HTTPException(
                 status_code=422, detail="data_referencia inválida (use AAAA-MM-DD)"
             ) from None
-
 
     @app.get("/metrics", include_in_schema=False)
     def metrics() -> dict[str, float]:
