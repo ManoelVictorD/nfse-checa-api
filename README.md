@@ -18,6 +18,10 @@ conferir nota a nota na mão.
 (checador no navegador: cole um XML ou use os exemplos fictícios — nada
 sai da página)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## Endpoints
 
 | Método e rota | O que faz |
