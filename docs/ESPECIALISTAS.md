@@ -86,3 +86,23 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## Fechamento auditoria recorrente 04:40 — 2026-12-19 (Frente C)
+
+HEAD base (relido ao vivo antes da correção): `d878e7a54adfab11be61028446c861a394a55b9b`.
+
+Correção: CodeQL #31 `js/xss-through-dom` em `demo/app.js`: o XML colado não é mais reinterpretado como DOM/HTML; parser XML estrito e inerte próprio (`analisarXml`: tokeniza tags/atributos/texto, valida fechamento, só entidades predefinidas/numéricas, DTD continua recusado anti-XXE) devolve campos como strings exibidas só via `textContent`. Regressões em `tests/test_demo.py`: proibição de parser de DOM/inserção de HTML e execução real via node dos 5 exemplos, payload XSS como texto e malformados recusados.
+
+Evidência: `pytest` completo 105/105 local nesta passada (venv isolado em /tmp com requirements do repo), incluindo `tests/test_demo.py` 5/5, sobre o HEAD base.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Interface inalterada neste diff; identidade do fechamento anterior mantida. |
+| AUD-02 Layout visual | PASSA | Sem mudança visual; baselines/QA existentes mantidos. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inalterado; suíte verde nesta passada. |
+| AUD-04 Acessibilidade/performance | PASSA | Budgets/gates intactos, sem enfraquecimento. |
+| AUD-05 Front-end/console | PASSA | Sem log novo do dado corrigido; suíte verde. |
+| AUD-06 Back-end/dados/segurança | PASSA | Correção CodeQL sem supressão/dispensa, com regressão real. |
+| AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte nesta passada. |
+| AUD-08 Arsenal aplicado | PASSA | Padrão seguro aplicado e travado por teste. |
+| AUD-09 Cético | PASSA | Diff conferido contra o alerta; nada suprimido nem enfraquecido. |

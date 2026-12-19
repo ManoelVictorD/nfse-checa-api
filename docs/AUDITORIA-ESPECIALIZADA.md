@@ -36,3 +36,23 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (nota de serviço) na folha de contato 06; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 10 elementos interativos, foco de teclado em BUTTON:Sem IBS/CBS (1.01), overflow 0px, erros de console 0; tablet: HTTP 200, 10 elementos interativos, foco de teclado em BUTTON:Sem IBS/CBS (1.01), overflow 0px, erros de console 0; mobile: HTTP 200, 10 elementos interativos, foco de teclado em BUTTON:Sem IBS/CBS (1.01), overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Fechamento auditoria recorrente 04:40 — 2026-12-19 (Frente C)
+
+HEAD base (relido ao vivo antes da correção): `d878e7a54adfab11be61028446c861a394a55b9b`.
+
+Correção: CodeQL #31 `js/xss-through-dom` em `demo/app.js`: o XML colado não é mais reinterpretado como DOM/HTML; parser XML estrito e inerte próprio (`analisarXml`: tokeniza tags/atributos/texto, valida fechamento, só entidades predefinidas/numéricas, DTD continua recusado anti-XXE) devolve campos como strings exibidas só via `textContent`. Regressões em `tests/test_demo.py`: proibição de parser de DOM/inserção de HTML e execução real via node dos 5 exemplos, payload XSS como texto e malformados recusados.
+
+Evidência: `pytest` completo 105/105 local nesta passada (venv isolado em /tmp com requirements do repo), incluindo `tests/test_demo.py` 5/5, sobre o HEAD base.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Sem mudança de interface neste diff; identidade própria do fechamento anterior mantida (folha de contato e `docs/DESIGN.md`). |
+| AUD-02 Layout visual | PASSA | Sem mudança visual neste diff; baselines e QA visual existentes no CI sem alteração de layout. |
+| AUD-03 UX/responsivo | PASSA | Fluxo do usuário inalterado; suíte do repo verde nesta passada (evidência acima). |
+| AUD-04 Acessibilidade/performance | PASSA | Nenhum elemento/budget alterado; gates existentes mantidos sem enfraquecimento. |
+| AUD-05 Front-end/console | PASSA | Nenhum log novo do dado corrigido; suíte verde nesta passada. |
+| AUD-06 Back-end/dados/segurança | PASSA | Correção CodeQL descrita acima, sem supressão nem dispensa; regressão real na suíte. |
+| AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte do repo nesta passada. |
+| AUD-08 Arsenal aplicado | PASSA | Padrão seguro da classe aplicado ao código (não só documentado) e travado por teste de regressão. |
+| AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o alerta; nenhuma supressão, nenhum gate/budget enfraquecido. |
