@@ -40,8 +40,14 @@ def test_demo_sem_reinterpretacao_dom_codeql31():
     # nao pode ser reinterpretado como HTML/DOM; parser inerte proprio e
     # exibicao so via textContent.
     js = (DEMO / "app.js").read_text(encoding="utf-8")
-    for proibido in ("DOMParser", "parseFromString", "innerHTML",
-                     "outerHTML", "insertAdjacentHTML", "document.write"):
+    for proibido in (
+        "DOMParser",
+        "parseFromString",
+        "innerHTML",
+        "outerHTML",
+        "insertAdjacentHTML",
+        "document.write",
+    ):
         assert proibido not in js, proibido
     assert "function analisarXml" in js
     assert "textContent" in js
@@ -84,8 +90,11 @@ for (const mau of ['<DPS><infDPS></DPS>', '<DPS>&entidade;</DPS>',
 console.log('parser-inerte-ok');
 """
     resultado = subprocess.run(
-        [node, "-e", harness, str(DEMO / "app.js"),
-         str(DEMO / "demo-data.json")],
-        capture_output=True, text=True, timeout=30, check=False)
+        [node, "-e", harness, str(DEMO / "app.js"), str(DEMO / "demo-data.json")],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
     assert resultado.returncode == 0, resultado.stderr
     assert "parser-inerte-ok" in resultado.stdout
