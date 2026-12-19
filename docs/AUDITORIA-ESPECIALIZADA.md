@@ -56,3 +56,25 @@ Evidência: `pytest` completo 105/105 local nesta passada (venv isolado em /tmp 
 | AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte do repo nesta passada. |
 | AUD-08 Arsenal aplicado | PASSA | Padrão seguro da classe aplicado ao código (não só documentado) e travado por teste de regressão. |
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o alerta; nenhuma supressão, nenhum gate/budget enfraquecido. |
+
+## Fechamento CodeQL — 2026-12-19 (Frente F)
+
+HEAD base (relido ao vivo antes da correção): `b0b67280ebe705702ccd14e8f9eb42b44f6932c5`.
+
+Causa raiz: cobertura de linguagem do CodeQL incompleta. O código do alerta #31 (`js/xss-through-dom`, categoria `/language:javascript-typescript`) já estava corrigido (Frente C), mas o job `codeql` só analisava `languages: python`, sem `category`. A análise avançada de Python no HEAD retornava 0 resultados e JavaScript nunca era analisado; sem análise da linguagem do alerta no HEAD novo, o GitHub mantém o alerta aberto indefinidamente, mesmo sem o defeito existir.
+
+Correção: job `codeql` em matriz `language: [python, javascript-typescript]`, `init` com `languages: ${{ matrix.language }}`, `analyze` com `category: "/language:${{ matrix.language }}"`, suíte `security-extended`, autobuild, timeout, permissões mínimas e pins por SHA inalterados. Nenhuma supressão, dispensa ou enfraquecimento de gate.
+
+Evidência: alerta #31 relido ao vivo antes da correção (open, instância mais recente em commit antigo `62bf7be`, categoria `/language:javascript-typescript`); diff restrito a `.github/workflows/ci.yml` e docs; fechamento confirmado na mesma passada pelo CI verde no HEAD resultante e pela transição do alerta para `fixed` na API de code scanning (registro no relatório da auditoria 04:40 de 2026-12-19).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Sem mudança de interface neste diff; identidade própria mantida. |
+| AUD-02 Layout visual | PASSA | Sem mudança visual; baselines e QA visual existentes intactos. |
+| AUD-03 UX/responsivo | PASSA | Fluxo do usuário inalterado. |
+| AUD-04 Acessibilidade/performance | PASSA | Nenhum elemento ou budget alterado; gates mantidos. |
+| AUD-05 Front-end/console | PASSA | Nenhum código de front-end alterado; console-zero existente mantido. |
+| AUD-06 Back-end/dados/segurança | PASSA | Cobertura CodeQL completada para as duas linguagens do repo, sem supressão. |
+| AUD-07 Full stack | PASSA | CI completo no HEAD resultante exercita build, testes e SAST das duas linguagens. |
+| AUD-08 Arsenal aplicado | PASSA | Regra incorporada: toda linguagem com código no repo entra na matriz CodeQL com categoria própria. |
+| AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo; alerta relido ao vivo; nenhum gate enfraquecido. |

@@ -106,3 +106,25 @@ Evidência: `pytest` completo 105/105 local nesta passada (venv isolado em /tmp 
 | AUD-07 Full stack | PASSA | Caminho completo exercitado pela suíte nesta passada. |
 | AUD-08 Arsenal aplicado | PASSA | Padrão seguro aplicado e travado por teste. |
 | AUD-09 Cético | PASSA | Diff conferido contra o alerta; nada suprimido nem enfraquecido. |
+
+## Fechamento CodeQL — 2026-12-19 (Frente F)
+
+HEAD base (relido ao vivo antes da correção): `b0b67280ebe705702ccd14e8f9eb42b44f6932c5`.
+
+Causa raiz: cobertura de linguagem do CodeQL incompleta. O código do alerta #31 (`js/xss-through-dom`, categoria `/language:javascript-typescript`) já estava corrigido (Frente C), mas o job `codeql` só analisava `languages: python`, sem `category`; JavaScript nunca era analisado e o alerta nunca virava `fixed`.
+
+Correção: matriz `language: [python, javascript-typescript]`, `languages: ${{ matrix.language }}` no `init`, `category: "/language:${{ matrix.language }}"` no `analyze`, `security-extended`, autobuild, timeout, permissões e pins inalterados. Regra permanente: toda linguagem com código no repo entra na matriz CodeQL com categoria própria.
+
+Evidência: alerta #31 relido ao vivo antes (open, commit antigo `62bf7be`); diff só `ci.yml` + docs; CI verde no HEAD resultante e alerta `fixed` na API confirmados na mesma passada (relatório da auditoria 04:40 de 2026-12-19).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Interface inalterada; identidade mantida. |
+| AUD-02 Layout visual | PASSA | Sem mudança visual; baselines intactos. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inalterado. |
+| AUD-04 Acessibilidade/performance | PASSA | Budgets e gates intactos. |
+| AUD-05 Front-end/console | PASSA | Front-end inalterado; console-zero mantido. |
+| AUD-06 Back-end/dados/segurança | PASSA | CodeQL cobre Python e JavaScript/TypeScript, sem supressão. |
+| AUD-07 Full stack | PASSA | CI completo no HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Regra de cobertura total de linguagens incorporada ao workflow. |
+| AUD-09 Cético | PASSA | Diff e alerta conferidos ao vivo; nada enfraquecido. |
