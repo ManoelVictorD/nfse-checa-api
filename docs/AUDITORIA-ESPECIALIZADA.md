@@ -78,3 +78,25 @@ Evidência: alerta #31 relido ao vivo antes da correção (open, instância mais
 | AUD-07 Full stack | PASSA | CI completo no HEAD resultante exercita build, testes e SAST das duas linguagens. |
 | AUD-08 Arsenal aplicado | PASSA | Regra incorporada: toda linguagem com código no repo entra na matriz CodeQL com categoria própria. |
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo; alerta relido ao vivo; nenhum gate enfraquecido. |
+
+## Auditoria especializada 2026-12-21 — Frente G (AUD-04/CLS)
+
+Base auditada: HEAD `bb6c508` (relido ao vivo via API antes do commit).
+Erro (AUD-04): CLS acima de 0,1 — skeleton em fluxo removido e exemplo inicial (resultados + JSON) via fetch sem reserva de altura empurravam painel/explicação.
+CLS local antes (1440/768/390px): 0,130 / 0,012 / 0,000 local em demo/index.html (interceptado nas Pages: 0,130 / 0,204 / 0,197). Depois: 0,000 / 0,000 / 0,000.
+Correção: carregando em overlay fixo; min-height medido em .resultados (162/187/236px) e .json (369px). Identidade preservada, nenhum conteúdo escondido.
+Regressão: `tests/test_cls_aud04_2026_12_21.py`. Suíte: 108 verdes + 1 skip (pytest). Overflow horizontal 0 e console
+limpo nos três tamanhos; screenshot pós-correção olhado como espectador
+(evidência no workspace do programa, auditoria 2026-12-21-0530).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade inalterada; só estado inicial/reserva de altura. |
+| AUD-02 Layout visual | PASSA | Screenshot 1440/768/390 olhado; overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inicial idêntico nos três tamanhos, sem salto de layout. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS depois: 0,000 / 0,000 / 0,000 (limite 0,1), medido local com PerformanceObserver. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos três tamanhos na medição local. |
+| AUD-06 Back-end/dados/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full stack | PASSA | Fluxo principal exercitado na medição; suíte verde. |
+| AUD-08 Arsenal aplicado | PASSA | Reserva de altura/pré-renderização do estado inicial (web.dev CLS) aplicada com medição antes/depois. |
+| AUD-09 Cético | PASSA | Re-medição independente pós-correção nos três tamanhos refutando o CLS anterior: 0,000 / 0,000 / 0,000. |

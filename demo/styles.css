@@ -145,3 +145,13 @@ header{border-bottom:3px double #166534}
 @media (prefers-reduced-motion: reduce) {
   .estado-carregando .anel, .estado-carregando .barra { animation: none; }
 }
+
+/* AUD-04/CLS 21/12/2026: carregando vira overlay fixo (remover não
+   empurra o painel) e resultados/JSON reservam a altura do exemplo
+   inicial que entra via fetch (CLS 0,130 em 1440px). Alturas medidas
+   em 1440/768/390px. */
+.estado-carregando{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0}
+.resultados{min-height:162px}
+.json{min-height:369px}
+@media (max-width:900px){.resultados{min-height:187px}}
+@media (max-width:560px){.resultados{min-height:236px}.mensagem{min-height:3.2em}}
