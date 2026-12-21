@@ -5,6 +5,7 @@ O skeleton de carregamento em fluxo era removido e o exemplo inicial
 empurrando painel/explicação (CLS 0,130 em 1440px). Correção:
 carregando em overlay fixo e min-height medido em .resultados/.json.
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
