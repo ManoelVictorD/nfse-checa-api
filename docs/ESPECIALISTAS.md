@@ -128,3 +128,5 @@ Evidência: alerta #31 relido ao vivo antes (open, commit antigo `62bf7be`); dif
 | AUD-07 Full stack | PASSA | CI completo no HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Regra de cobertura total de linguagens incorporada ao workflow. |
 | AUD-09 Cético | PASSA | Diff e alerta conferidos ao vivo; nada enfraquecido. |
+
+Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
