@@ -242,7 +242,7 @@ function mostrar(nome) {
     (resultado.veredito === "conforme" ? "" :
      resultado.veredito === "conforme_com_alertas" ? " alerta" : " erro"),
     resultado.veredito));
-  linha.appendChild(texto("span", "etiqueta", "leiaute " + (resultado.leiaute || "—")));
+  linha.appendChild(texto("span", "etiqueta", "leiaute " + (resultado.leiaute || "-")));
   cartao.appendChild(linha);
   if (!resultado.achados.length) {
     cartao.appendChild(texto("p", "",
