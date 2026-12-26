@@ -130,3 +130,7 @@ Evidência: alerta #31 relido ao vivo antes (open, commit antigo `62bf7be`); dif
 | AUD-09 Cético | PASSA | Diff e alerta conferidos ao vivo; nada enfraquecido. |
 
 Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
+
+## ESP-01 Produto: passada de 26/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `880179b6107c7680e9015fe714050e075f27d160` e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 26/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`: feature toggles com ciclo de vida ou N/A nomeado, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade e mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
