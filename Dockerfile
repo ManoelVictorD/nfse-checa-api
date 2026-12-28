@@ -17,7 +17,7 @@
 # digest é o que roda — a tag declara o patch mínimo exigido pela A32
 # em vez de escondê-lo atrás de "3.12"). O Dependabot (ecossistema
 # docker) mantém tag+digest atualizados e sinaliza divergência.
-FROM python:3.12.16-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612
+FROM python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
