@@ -153,7 +153,7 @@ API FastAPI que confere NFS-e e DPS em lote, sem gravar o XML.
 - ESP-11 ofensiva: PASSA. Corrida sobre o teto por minuto com 20
   disputas paralelas sincronizadas admitindo exatamente 5, sobre
   linha de base sequencial, e poluição de parâmetro provada nas três
-  camadas: na consulta vale a primeira ocorrência de nome e de data,
+  camadas: na consulta vale a última ocorrência de nome e de data,
   no corpo JSON vale a última chave notas e cookie duplicado não
   autentica nem altera o veredito. Tudo em
   tests/test_esp08_14_2026_12_29.py.
