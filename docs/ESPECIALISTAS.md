@@ -138,3 +138,36 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `880179b6107c7680e90
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `3907f1a47d9b994dc2031a5e764111059675535d` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## ESP-08 a ESP-14, 29/12/2026, base `97d0fd2a8971e939dd52112d1c0d0db9c8825bf6`
+
+API FastAPI que confere NFS-e e DPS em lote, sem gravar o XML.
+
+- ESP-08 desktop: N/A. Sem Electron e sem aplicativo de desktop; não
+  há recurso experimental, Blink nem preload.
+- ESP-09 IoT: N/A. Sem firmware nem dispositivo.
+- ESP-10 cloud e SRE: PASSA. Capacidade registrada em docs/SLO.md a
+  partir dos tetos reais, 60 por minuto por cliente, 100 notas por
+  lote e 2 MiB de corpo, com margem, perda de instância e cota a
+  conferir; sem Kubernetes, PodDisruptionBudget é N/A nomeado.
+- ESP-11 ofensiva: PASSA. Corrida sobre o teto por minuto com 20
+  disputas paralelas sincronizadas admitindo exatamente 5, sobre
+  linha de base sequencial, e poluição de parâmetro provada nas três
+  camadas: na consulta vale a primeira ocorrência de nome e de data,
+  no corpo JSON vale a última chave notas e cookie duplicado não
+  autentica nem altera o veredito. Tudo em
+  tests/test_esp08_14_2026_12_29.py.
+- ESP-12 defensiva e AppSec: PASSA. Autorização por objeto com dois
+  escopos provada no mesmo arquivo: com a chave do operador o lote
+  confere, com chave de outro ou sem chave a resposta é 401 em
+  caminho de escrita e leitura do resultado, e não há lista nem
+  exportação de objetos guardados porque nada é armazenado. A
+  integridade da versão publicada, SSDF PS.2, é o SBOM SPDX atestado
+  da release por tag, conferível com
+  `gh attestation verify sbom.spdx.json --repo ManoelVictorD/nfse-checa-api`.
+- ESP-13 privacidade e LGPD: PASSA. Prazo zero para o XML, eliminação
+  no fim da requisição e análise de impacto com mitigações estão no
+  PRIVACY.md, artigos 15, 16, 5 XVII e 38.
+- ESP-14 QA: PASSA. Caso de uso do contador conferindo o lote e
+  adivinhação de erro em lote vazio, data fora do formato, XML
+  quebrado e lote acima de 100 notas, no arquivo novo.
