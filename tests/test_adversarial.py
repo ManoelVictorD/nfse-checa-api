@@ -51,4 +51,4 @@ def test_prod_sem_chave_nao_sobe(monkeypatch):
         Config.do_ambiente()
         raise AssertionError("prod sem chave deveria falhar (fail-closed)")
     except RuntimeError:
-        pass
+        pass  # producao sem chave recusada: e o comportamento sob teste

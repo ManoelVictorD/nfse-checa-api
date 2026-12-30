@@ -23,7 +23,7 @@ def testar(dados: bytes) -> None:
         raiz = parse_xml_seguro(dados[:300_000])
         assert raiz is not None
     except XmlInvalido:
-        pass
+        pass  # XML recusado pelo parser seguro: desfecho esperado do fuzz
 
 
 if __name__ == "__main__":

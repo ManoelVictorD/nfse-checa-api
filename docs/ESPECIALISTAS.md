@@ -171,3 +171,19 @@ API FastAPI que confere NFS-e e DPS em lote, sem gravar o XML.
 - ESP-14 QA: PASSA. Caso de uso do contador conferindo o lote e
   adivinhação de erro em lote vazio, data fora do formato, XML
   quebrado e lote acima de 100 notas, no arquivo novo.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+API de conferencia fiscal sem imagem de conteudo na demonstracao:
+img, picture, fundo raster e new Image buscados, nada encontrado,
+ESP-15 N/A nomeado. A pagina de demonstracao ja tem titulo descritivo
+unico e nao troca de vista (ESP-16). ESP-17 tratou cinco pontos: XML
+recusado no fuzz, arquivo pulado no check-links, navegacao da QA com
+aviso nomeado, producao sem chave no teste adversarial e a data que
+cai para o formato completo, todos com motivo no lugar. O
+.env.example ganhou as variaveis das ferramentas de verificacao, sem
+valor real, e o .gitignore ja cobria as variantes (ESP-18). ESP-19
+conferido: dependency review so em pull_request, fail-on-severity
+high, SHA completo. ESP-20 no SLO fala de veredito conforme emitido
+para nota errada. ESP-21 e N/A nomeado, a checagem e regra fiscal
+deterministica, sem treino nem modelo na busca executada.

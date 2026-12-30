@@ -21,3 +21,13 @@ esperada e o teto de requisições da plataforma. Sem Kubernetes neste
 repo, orçamento de interrupção de pods é superfície inexistente; o
 teste de saturação no limite é a corrida sobre o teto por minuto em
 tests/test_esp08_14_2026_12_29.py. Revisar ao mudar qualquer teto.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Acione uma pessoa se a API der conforme para nota que deveria
+reprovar, ou recusar lote valido em massa, enquanto houver emissao
+dependendo da resposta e uma acao concreta disponivel, como desligar
+a rota, voltar a versao anterior ou corrigir a regra. Sem impacto
+visivel para quem emite, sem urgencia de prazo fiscal e sem conserto
+ao alcance, o episodio entra no registro e na fila de correcao, nao
+no telefone de ninguem.

@@ -89,7 +89,7 @@ def _data(texto: str | None) -> date | None:
     try:
         return date.fromisoformat(limpo[:10])
     except ValueError:
-        pass
+        pass  # nao era data ISO curta: tenta o formato completo logo abaixo
     try:
         return datetime.fromisoformat(limpo.replace("Z", "+00:00")).date()
     except ValueError:
