@@ -146,3 +146,116 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## Escolha, prazo, pontuação, metas e jornada, 02/01/2027
+
+### Análise conjunta de escolha
+
+Decisão que esta análise sustenta: montar o acesso mantido à conferência de NFS-e e DPS sem adivinhar o que contador e desenvolvedor de emissor valorizam entre lote, regra com fonte e forma de integração. Em vez de perguntar atributo por atributo, a pessoa escolhe entre perfis completos combinados, e a troca aceita em cada escolha revela o peso de cada atributo.
+Quem escolhe: contador e desenvolvedor de emissor ou ERP que precisam conferir nota em lote na virada do leiaute 1.02 e não podem olhar nota a nota na mão. Só entra na amostra quem vive a situação descrita, com triagem registrada junto das respostas.
+Atributos e níveis, tirados do produto real e das candidatas registradas neste documento:
+
+- cobertura de leiaute e regra: leiautes 1.01 e 1.02 com IBS/CBS, Simples Nacional e locação; ou só o 1.02; ou só presença do grupo de IBS/CBS.
+- tamanho do lote conferido: até 100 notas por chamada com resumo por veredito; ou 10 por chamada; ou uma nota por vez.
+- explicação do achado: regra com fonte, data, campo exato e como corrigir; ou só o código da regra; ou só o veredito final.
+- forma de integração: API hospedada, biblioteca local e checador no navegador sem enviar o XML; ou só API; ou só checador manual.
+- preço por mil notas conferidas: menor, intermediário ou maior dentro da faixa que a coleta de sensibilidade de preço indicar, sem valor fechado antes dela.
+
+Proibição declarada antes de montar os perfis: nenhum perfil promete aceite da prefeitura, guarda o XML conferido ou trata desconformidade de dezembro como erro retroativo, porque a severidade depende da data de referência declarada. Combinação proibida não entra em perfil nenhum, nem para testar limite.
+Tarefa de escolha: em cada tarefa, dois ou três perfis completos lado a lado, mais a opção de não escolher nenhum. Estimativa de planejamento: 12 tarefas por pessoa, ordem dos perfis variando entre pessoas e perfil repetido de conferência no meio, sem aviso.
+Hipótese declarada antes da coleta: regra com fonte e data e campo exato para corrigir pesa mais que lote maior, e conferir sem enviar o XML é obrigação para quem lida com nota de cliente. Hipótese é aposta registrada, não resultado.
+Amostra alvo: estimativa de planejamento de 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. Não é contagem de gente já ouvida.
+Leitura, só depois da coleta: utilidades parciais por nível e importância relativa de cada atributo, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com o custo de construir e manter cada nível e com teste real de uso ou de compra, porque escolha declarada em tarefa não é compra.
+Registro: análise não executada até 02/01/2027, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fechado nomeado: o fechamento do ciclo de janeiro de 2027, primeiro mês em que nota sem IBS/CBS deixa de ser só desconformidade e passa a barrar a emissão. A data não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada como fato: o marco é do próprio produto e a classificação vale para esse prazo.
+Repartição do esforço do prazo, como estimativa de planejamento: Must Have com 55 por cento, no teto de sessenta por cento ou abaixo dele; Should Have com 25 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+#### Must Have, sem o qual a entrega não sai neste prazo
+
+- catálogo das regras com fonte e data de cada uma, cobrindo grupo gIBSCBS, CST, cClassTrib e cIndOp: sem a origem da regra, o contador não defende o achado diante do cliente.
+- severidade pela data de referência, alerta em dezembro de 2026 e erro a partir de 01/01/2027: a mesma nota muda de veredito com o calendário e a API precisa dizer isso.
+- caso inverso de isenção, imunidade e documento específico sem o grupo de IBS/CBS: exigir o grupo onde a Nota Técnica 009 manda não trazer reprova nota certa.
+
+#### Should Have, importante e cortável se o prazo apertar
+
+- lote de até 100 notas com resumo por veredito e por leiaute: é o uso de quem confere a base inteira do emissor de uma vez.
+- exemplos fictícios rotulados, conforme, sem IBS/CBS, Simples, isento e XXE: deixa testar a integração sem expor nota real de cliente.
+
+#### Could Have, contingência em torno de vinte por cento do esforço
+
+- relatório do lote exportável para anexar ao chamado do emissor: organiza a correção fora da API e entra com folga no prazo.
+- biblioteca local para conferir dentro do próprio ERP, sem chamada externa: atende quem não pode mandar XML para fora, depois do núcleo pronto.
+
+#### Won't Have this time, exclusão registrada para este prazo
+
+- emissão ou transmissão da NFS-e para a prefeitura: conferir antes é o produto; emitir é outro sistema, com certificado e responsabilidade próprios.
+- armazenamento dos XMLs conferidos para montar base de notas: guardar nota de terceiro criaria risco fiscal e de privacidade sem necessidade.
+
+Item novo que aparecer no meio do prazo entra na fila e não empurra a data: quem cede é o escopo, nunca o prazo nomeado acima. Mudança de categoria só com registro datado nesta seção e motivo escrito, para a exclusão registrada não voltar por conversa informal.
+
+### Pontuação RICE das iniciativas candidatas
+
+Janeiro é o mês em que a desconformidade vira recusa, e cada regra nova da Nota Técnica muda o veredito de milhares de notas. As candidatas foram ordenadas por evitar recusa em produção.
+
+Período nomeado: janeiro de 2027. Alcance em lotes conferidos estimados no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| regras da entrega do Simples Nacional incorporadas com fonte e data da nova versão | 900 | 3 | 80 por cento | 1,5 | 1440 |
+| validação de esquema XML além das regras de negócio, com erro de estrutura nomeado | 700 | 2 | 80 por cento | 1 | 1120 |
+| catálogo de regras versionado, com o que mudou entre versões e desde quando | 500 | 2 | 50 por cento | 0,5 | 1000 |
+| relatório do lote agrupado por regra e por campo, pronto para o time do emissor | 800 | 1 | 80 por cento | 1 | 640 |
+| pacotes de integração para Python e Node com os vereditos tipados | 600 | 1 | 80 por cento | 1,5 | 320 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- regras da entrega do Simples Nacional incorporadas com fonte e data da nova versão: o Simples é onde o volume de nota pequena mora e a regra chegou por último.
+- validação de esquema XML além das regras de negócio, com erro de estrutura nomeado: nota malformada hoje pode passar como conforme de negócio e cair na prefeitura.
+- catálogo de regras versionado, com o que mudou entre versões e desde quando: veredito que muda sem aviso quebra a confiança de quem integrou.
+- relatório do lote agrupado por regra e por campo, pronto para o time do emissor: achado solto nota a nota não vira correção no código de quem emite.
+- pacotes de integração para Python e Node com os vereditos tipados: fricção de integração é onde a conferência prévia é abandonada.
+
+Ordenação resultante: 1º regras da entrega do Simples Nacional incorporadas com fonte e data da nova versão (1440); 2º validação de esquema XML além das regras de negócio, com erro de estrutura nomeado (1120); 3º catálogo de regras versionado, com o que mudou entre versões e desde quando (1000); 4º relatório do lote agrupado por regra e por campo, pronto para o time do emissor (640); 5º pacotes de integração para Python e Node com os vereditos tipados (320). Limiar de corte deste ciclo: pontuação de 350 ou mais entra no próximo ciclo, o que seleciona 4 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo
+
+O rumo do ciclo é nenhuma nota ser recusada por campo de IBS/CBS que dava para conferir antes. Veredito sem fonte não cumpre o objetivo, por mais rápido que responda.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: emissor descobre antes da prefeitura o que falta na nota, com a regra, a fonte e o campo exato para corrigir.
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: regras do catálogo com fonte, data e campo conferido declarados. Partida: 20 regras no catálogo atual, nos leiautes 1.01 e 1.02. Meta: 100 por cento das regras com os três campos, contadas a cada versão do catálogo. Evidência: resposta de GET /v1/regras conferida por teste automático.
+- Resultado-chave 2: exemplos fictícios rotulados cobrindo os vereditos e os casos de borda. Partida: 5 exemplos fictícios, conforme, sem IBS/CBS, Simples, isento e XXE. Meta: 10 exemplos cobrindo também locação, condomínio e leiaute inferido. Evidência: exemplos versionados executados na suíte e no checador do navegador.
+- Resultado-chave 3: XMLs conferidos guardados depois da resposta. Partida: checador do navegador não envia a nota e a API responde sem arquivar o lote. Meta: 0 XMLs armazenados, provado em teste de retenção. Evidência: teste que confere ausência de arquivo e de registro após a chamada.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
+
+### Mapeamento de histórias do usuário (story mapping, A206)
+
+Pessoa da história: desenvolvedor de emissor com a fila de notas do mês para liberar e contador cobrando o campo exato. Começo nomeado: ver a primeira nota recusada ou marcada como desconforme. Fim nomeado: liberar o lote corrigido sabendo qual regra cada nota atende. A espinha dorsal abaixo conta os passos na ordem em que a pessoa os vive, da esquerda para a direita, cada passo com frase curta de verbo e não nome de funcionalidade. Os detalhes pendurados em cada passo vão de cima para baixo, do indispensável ao refinamento, e os cortes horizontais formam fatias de entrega que atravessam a jornada inteira em vez de entregar uma parte perfeita com o resto faltando.
+
+1. Colar ou enviar a nota suspeita:
+   - usar o checador do navegador sem enviar o XML.
+   - mandar o lote pela API com a data de referência.
+2. Ler o veredito por nota:
+   - separar conforme, alerta, desconforme e inválida.
+   - ver o leiaute detectado e a origem da detecção.
+3. Entender o achado:
+   - abrir a regra com fonte e data.
+   - ver o campo exato, como gIBSCBS, CST e cClassTrib.
+4. Corrigir no emissor:
+   - ajustar o preenchimento na origem.
+   - conferir o caso inverso de isenção sem o grupo.
+5. Rechecar o lote inteiro:
+   - comparar o resumo por veredito antes e depois.
+   - guardar o relatório para o contador.
+
+Cortes de entrega, do esqueleto que anda ao refinamento:
+- Esqueleto que anda: uma nota conferida com veredito, regra com fonte e campo para corrigir.
+- Fatia seguinte: lote de 100 notas com resumo e exemplos fictícios para testar a integração.
+- Fatia posterior: relatório agrupado por regra e pacotes de integração tipados.
+
+Lacuna nomeada no mapa: a correção ainda acontece fora da API, no emissor; o relatório agrupado por regra é a ponte que falta entre achado e conserto. Lacuna escrita é trabalho visível na fila, nunca passo escondido da jornada. Quando um passo mudar de lugar ou uma fatia for cortada, o mapa é atualizado nesta seção com data e motivo, e a fatia entregue continua atravessando a história do começo ao fim.
